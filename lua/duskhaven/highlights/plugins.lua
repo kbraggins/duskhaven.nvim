@@ -2,7 +2,6 @@ return function(colors)
 	return {
 		-- Lazy.nvim
 		LazyNormal = { fg = colors.fg, bg = colors.bg_dark },
-		LazyBorder = { fg = colors.blue_light, bg = colors.bg_dark },
 		LazyButton = { fg = colors.fg, bg = colors.bg_light },
 		LazyButtonActive = { fg = colors.bg, bg = colors.blue_light, bold = true },
 
@@ -126,14 +125,14 @@ return function(colors)
 		FzfLuaNormal = { fg = colors.fg, bg = colors.bg_dark },
 		FzfLuaBorder = { fg = colors.blue_light, bg = colors.bg_dark },
 		FzfLuaTitle = { fg = colors.orange, bold = true },
-		FzfLuaTitleFlag = { fg = colors.magenta },
+		FzfLuaTitleFlags = { fg = colors.magenta },
 
 		FzfLuaCursor = { fg = colors.bg, bg = colors.orange },
 		FzfLuaCursorLine = { bg = colors.bg_light },
 		FzfLuaCursorLineNr = { fg = colors.blue_light, bold = true },
 
 		FzfLuaSearch = { fg = colors.bg, bg = colors.yellow },
-		FzfLuaMatch = { fg = colors.blue_light, bold = true },
+		FzfLuaFzfMatch = { fg = colors.blue_light, bold = true },
 
 		FzfLuaPreviewTitle = { fg = colors.orange, bold = true },
 		FzfLuaPreviewBorder = { fg = colors.blue_light },
@@ -141,19 +140,6 @@ return function(colors)
 		-- fzf-lua Help / Header
 		FzfLuaHelpNormal = { fg = colors.fg_dim },
 		FzfLuaHelpBorder = { fg = colors.gray },
-
-		-- fzf-lua Selection
-		FzfLuaSel = { fg = colors.fg, bg = colors.bg_light, bold = true },
-
-		-- fzf-lua Git / Status
-		FzfLuaGitAdd = { fg = colors.green },
-		FzfLuaGitDelete = { fg = colors.red },
-		FzfLuaGitChange = { fg = colors.cream },
-
-		-- fzf-lua Icons / Kinds
-		FzfLuaDir = { fg = colors.yellow, bold = true },
-		FzfLuaFile = { fg = colors.fg },
-		FzfLuaSymlink = { fg = colors.peach },
 
 		-- Telescope
 		TelescopeNormal = { fg = colors.fg, bg = colors.bg_dark },

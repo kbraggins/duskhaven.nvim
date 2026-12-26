@@ -85,7 +85,9 @@ return function(colors)
 		["@lsp.type.struct"] = { fg = colors.blue_light },
 		["@lsp.type.type"] = { fg = colors.blue_light },
 		["@lsp.type.typeParameter"] = { fg = colors.blue_light },
-		["@lsp.type.variable"] = { fg = colors.orange },
+		-- Left empty on purpose: semantic tokens outrank treesitter, so a color here
+		-- would repaint constants and builtins that servers report as variables.
+		["@lsp.type.variable"] = {},
 		["@lsp.mod.deprecated"] = { strikethrough = true },
 		["@lsp.typemod.variable.defaultLibrary"] = { link = "@variable.builtin" },
 		["@lsp.typemod.function.defaultLibrary"] = { link = "@function.builtin" },

@@ -31,22 +31,21 @@ M.defaults = {
 
 M.options = vim.deepcopy(M.defaults)
 
--- `palette` is keyed by color name, so a typo (`{ orage = ... }`) would merge
--- cleanly and simply never be read. Say so instead of silently ignoring it.
-local function warn_unknown_palette_keys(palette)
-	local base = require("duskhaven.palette")
+-- A typo (`{ transparant = true }`, `palette = { orage = ... }`) would merge
+-- cleanly and simply never be read. This reports the error.
+local function warn_unknown_keys(given, known, singular, plural)
 	local unknown = {}
-	for name in pairs(palette) do
-		if base[name] == nil then
-			table.insert(unknown, name)
+	for name in pairs(given) do
+		if known[name] == nil then
+			table.insert(unknown, tostring(name))
 		end
 	end
 	if #unknown > 0 then
 		table.sort(unknown)
 		vim.schedule(function()
 			vim.notify(
-				("duskhaven: unknown palette %s in `setup()`: %s"):format(
-					#unknown == 1 and "color" or "colors",
+				("duskhaven: unknown %s in `setup()`: %s"):format(
+					#unknown == 1 and singular or plural,
 					table.concat(unknown, ", ")
 				),
 				vim.log.levels.WARN
@@ -78,8 +77,10 @@ M.setup = function(opts)
 	for name, color in pairs(options.palette) do
 		expect(name, "string", "palette key")
 		expect(color, "string", "palette." .. name)
-		if (color:sub(1, 1) == "#" and not color:match("^#%x%x%x%x%x%x$"))
-			or vim.api.nvim_get_color_by_name(color) == -1 then
+		if
+			(color:sub(1, 1) == "#" and not color:match("^#%x%x%x%x%x%x$"))
+			or vim.api.nvim_get_color_by_name(color) == -1
+		then
 			error(("duskhaven: palette.%s has invalid color %q"):format(name, color), 3)
 		end
 	end
@@ -95,7 +96,8 @@ M.setup = function(opts)
 			error(("duskhaven: highlight_overrides.%s: %s"):format(name, err), 3)
 		end
 	end
-	warn_unknown_palette_keys(options.palette)
+	warn_unknown_keys(opts, M.defaults, "option", "options")
+	warn_unknown_keys(options.palette, require("duskhaven.palette"), "palette color", "palette colors")
 	M.options = options
 end
 

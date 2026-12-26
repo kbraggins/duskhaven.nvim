@@ -71,15 +71,27 @@ local function resolve_current(name)
 end
 
 M.load = function()
+	-- Neovim re-runs the active scheme when 'background' changes, and drops the
+	-- scheme altogether if 'background' is changed back during that re-run.
+	local resourced = vim.g.colors_name == "duskhaven" and vim.o.background ~= "dark"
+
 	-- Clear `colors_name` first: changing 'background' re-runs `:colorscheme`
 	-- for the active scheme, which would recurse back into this function.
 	vim.g.colors_name = nil
 
 	-- duskhaven is a dark theme. Without this, a user running `background=light`
 	-- gets Neovim's light-mode defaults for every group the theme leaves unset,
-	-- which lands dark-on-dark. Safe to set here rather than defer: with
-	-- `colors_name` unset there is no active scheme for Neovim to re-source.
-	vim.o.background = "dark"
+	-- which lands dark-on-dark. When Neovim is mid re-run, wait for it to finish;
+	-- the change then reloads the theme with the dark defaults.
+	if resourced then
+		vim.schedule(function()
+			if vim.g.colors_name == "duskhaven" then
+				vim.o.background = "dark"
+			end
+		end)
+	else
+		vim.o.background = "dark"
+	end
 
 	vim.cmd([[hi clear]])
 	if vim.fn.exists("syntax_on") == 1 then

@@ -5,7 +5,7 @@ return function(colors)
 		colors.black, -- 0  black
 		colors.red, -- 1  red
 		colors.green, -- 2  green
-		colors.cream, -- 3  yellow
+		colors.amber, -- 3  yellow
 		colors.blue, -- 4  blue
 		colors.magenta, -- 5  magenta
 		colors.blue_light, -- 6  cyan

@@ -4,7 +4,7 @@
 -- hue family but is darkened to at least 4.5:1 contrast on `bg`.
 return {
 	bg = "#fbf8ec",
-	bg_light = "#ece7d6",
+	bg_light = "#e6dfca",
 	bg_dark = "#f4f0e1",
 	fg = "#0c1021",
 	fg_dim = "#33384f",
@@ -15,7 +15,7 @@ return {
 	magenta = "#c80086",
 	blue = "#2456d6",
 	blue_light = "#007590",
-	blue_dark = "#4a5a94",
+	blue_dark = "#5f6fa8",
 	red = "#b80f34",
 	green = "#007a48",
 	peach = "#a34e63",
@@ -24,7 +24,7 @@ return {
 	comment = "#6a6e80",
 	gray_dark = "#85899b",
 	gray_darker = "#d5d5de",
-	black = "#ece7d6",
+	black = "#e6dfca",
 
 	-- Diff backgrounds. Kept pale enough that syntax highlighting stays
 	-- readable on top of them, since diff mode bands whole lines.

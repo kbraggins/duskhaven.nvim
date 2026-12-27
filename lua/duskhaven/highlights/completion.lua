@@ -12,8 +12,6 @@ return function(colors)
 		PmenuThumb = { bg = colors.gray_dark },
 		PmenuMatch = { fg = colors.blue_light, bold = true },
 		PmenuMatchSel = { fg = colors.blue_light, bg = colors.bg_light, bold = true },
-		PmenuShadow = { bg = colors.bg_dark },
-		PmenuShadowThrough = { bg = colors.bg_light },
 		ComplMatchIns = { fg = colors.blue_light },
 		PreInsert = { fg = colors.gray_dark },
 

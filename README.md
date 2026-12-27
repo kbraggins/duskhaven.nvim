@@ -50,7 +50,7 @@ Included with duskhaven. See [Using dawnhaven](#-using-dawnhaven) for setup.
 | ------------------------------------ | --------------------------------- | --------------------------------- |
 | `bg`                                 | `#0c1021`                         | `#fbf8ec`                         |
 | `bg_dark`                            | `#0a0d1a`                         | `#f4f0e1`                         |
-| `bg_light`                           | `#1a1f35`                         | `#ece7d6`                         |
+| `bg_light`                           | `#1a1f35`                         | `#e6dfca`                         |
 | `fg`                                 | `#fdfff1`                         | `#0c1021`                         |
 | `fg_dim`                             | `#d8d9c8`                         | `#33384f`                         |
 | `orange`                             | `#f25e01`                         | `#c04800`                         |
@@ -59,14 +59,14 @@ Included with duskhaven. See [Using dawnhaven](#-using-dawnhaven) for setup.
 | `magenta`                            | `#ff0cac`                         | `#c80086`                         |
 | `blue`                               | `#6a94ea`                         | `#2456d6`                         |
 | `blue_light`                         | `#74c4ee`                         | `#007590`                         |
-| `blue_dark`                          | `#5a70ae`                         | `#4a5a94`                         |
+| `blue_dark`                          | `#5a70ae`                         | `#5f6fa8`                         |
 | `red`                                | `#e04a5f`                         | `#b80f34`                         |
 | `green`                              | `#55ba30`                         | `#007a48`                         |
 | `peach`                              | `#ea9a86`                         | `#a34e63`                         |
 | `cream`                              | `#eadbb8`                         | `#6b5226`                         |
 | `gray` / `gray_dark` / `gray_darker` | `#a4a7a7` / `#6a6e80` / `#35384a` | `#5b5f68` / `#85899b` / `#d5d5de` |
 | `comment`                            | `#858a9e`                         | `#6a6e80`                         |
-| `black`                              | `#1a1f35`                         | `#ece7d6`                         |
+| `black`                              | `#1a1f35`                         | `#e6dfca`                         |
 | `diff_add` / `diff_change`           | `#14301c` / `#16233d`             | `#d9eccb` / `#dfe7f5`             |
 | `diff_delete` / `diff_text`          | `#3a1721` / `#223a63`             | `#f8d9d8` / `#bdd0f2`             |
 

@@ -4,11 +4,15 @@ A dark, neon/cyberpunk-inspired colorscheme for Neovim. Duskhaven combines cyber
 
 The name comes from the palette itself: a deep navy-black sky (`bg`), a warm sunset orange fading on the horizon, and neon blues, magentas, and yellow-greens standing in for a lit-up city skyline just after dusk.
 
-<img width="1624" height="1061" alt="menu" src="https://github.com/user-attachments/assets/dc9d11e7-137f-420d-ab14-806ba8a64359" />
+<img width="1496" height="841" alt="Screenshot 2026-12-27 at 3 31 53 PM" src="https://github.com/user-attachments/assets/48bb9af2-845a-47a7-9a65-13c40a56f3e0" />
+<img width="1496" height="841" alt="Screenshot 2026-12-27 at 3 32 08 PM" src="https://github.com/user-attachments/assets/d9f2f95a-c953-4b22-8cd2-9a1f8f6199af" />
 
 ## 🌅 dawnhaven
 
 Duskhaven comes with a light sibling, **dawnhaven**: the same city the next morning. The cream text and navy sky trade places, and every accent keeps its role and hue family, darkened to stay readable on a light background.
+
+<img width="1496" height="841" alt="Screenshot 2026-12-27 at 3 30 37 PM" src="https://github.com/user-attachments/assets/d9ea9b2c-e2c9-4cf0-9e81-89271aaadc5a" />
+<img width="1496" height="841" alt="Screenshot 2026-12-27 at 3 31 11 PM" src="https://github.com/user-attachments/assets/a78188a7-872f-4686-8af1-088f29e4d3a1" />
 
 ```lua
 vim.cmd.colorscheme("dawnhaven")

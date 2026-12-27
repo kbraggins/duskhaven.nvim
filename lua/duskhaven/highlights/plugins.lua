@@ -8,7 +8,7 @@ return function(colors)
 		LazyH1 = { fg = colors.orange, bold = true }, -- Main title
 		LazyH2 = { fg = colors.blue_light, bold = true }, -- Section headers
 
-		LazyComment = { fg = colors.gray },
+		LazyComment = { fg = colors.comment },
 		LazyCommit = { fg = colors.blue },
 		LazyCommitIssue = { fg = colors.orange },
 		LazyCommitScope = { fg = colors.fg_dim, italic = true },
@@ -28,7 +28,16 @@ return function(colors)
 		-- mason.nvim
 		MasonNormal = { fg = colors.fg, bg = colors.bg_dark },
 		MasonHeader = { fg = colors.orange, bold = true },
-		MasonHighlight = { fg = colors.blue },
+		MasonHeaderSecondary = { fg = colors.blue_light, bold = true },
+		MasonHighlight = { fg = colors.blue_light },
+		MasonHighlightBlock = { fg = colors.bg, bg = colors.blue_light },
+		MasonHighlightBlockBold = { fg = colors.bg, bg = colors.blue_light, bold = true },
+		MasonHighlightSecondary = { fg = colors.orange },
+		MasonHighlightBlockSecondary = { fg = colors.bg, bg = colors.orange },
+		MasonHighlightBlockBoldSecondary = { fg = colors.bg, bg = colors.orange, bold = true },
+		MasonMuted = { fg = colors.gray },
+		MasonMutedBlock = { fg = colors.bg, bg = colors.gray },
+		MasonMutedBlockBold = { fg = colors.bg, bg = colors.gray, bold = true },
 
 		-- Snacks Dashboard
 		SnacksDashboardHeader = { fg = colors.orange },
@@ -151,7 +160,10 @@ return function(colors)
 
 		-- noice.nvim
 		NoiceCmdlinePopupBorder = { fg = colors.blue_light },
+		NoiceCmdlinePopupTitle = { fg = colors.blue_light },
 		NoiceCmdlinePopupBorderSearch = { fg = colors.orange },
-		NoiceCmdlineIcon = { fg = colors.magenta },
+		NoiceCmdlinePopupTitleSearch = { fg = colors.orange },
+		NoiceCmdlineIcon = { fg = colors.blue_light },
+		NoiceCmdlineIconSearch = { fg = colors.orange },
 	}
 end

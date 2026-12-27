@@ -25,16 +25,18 @@ The name comes from the palette itself: a deep navy-black sky (`bg`), a warm sun
 | `fg_dim`                             | `#d8d9c8`                         |
 | `orange`                             | `#f25e01`                         |
 | `yellow`                             | `#b3f63a`                         |
+| `amber`                              | `#ffb454`                         |
 | `magenta`                            | `#ff0cac`                         |
-| `blue`                               | `#6b8ab8`                         |
-| `blue_light`                         | `#97c7e9`                         |
-| `blue_dark`                          | `#3c5ea9`                         |
+| `blue`                               | `#6a94ea`                         |
+| `blue_light`                         | `#74c4ee`                         |
+| `blue_dark`                          | `#5a70ae`                         |
 | `red`                                | `#e04a5f`                         |
 | `green`                              | `#55ba30`                         |
 | `peach`                              | `#ea9a86`                         |
 | `cream`                              | `#eadbb8`                         |
-| `gray` / `gray_dark` / `gray_darker` | `#a4a7a7` / `#505257` / `#35384a` |
-| `black`                              | `#272822`                         |
+| `gray` / `gray_dark` / `gray_darker` | `#a4a7a7` / `#6a6e80` / `#35384a` |
+| `comment`                            | `#858a9e`                         |
+| `black`                              | `#1a1f35`                         |
 | `diff_add` / `diff_change`           | `#14301c` / `#16233d`             |
 | `diff_delete` / `diff_text`          | `#3a1721` / `#223a63`             |
 

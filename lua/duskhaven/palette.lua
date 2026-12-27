@@ -7,18 +7,20 @@ return {
 
 	orange = "#f25e01",
 	yellow = "#b3f63a",
+	amber = "#ffb454",
 	magenta = "#ff0cac",
-	blue = "#6b8ab8",
-	blue_light = "#97c7e9",
-	blue_dark = "#3c5ea9",
+	blue = "#6a94ea",
+	blue_light = "#74c4ee",
+	blue_dark = "#5a70ae",
 	red = "#e04a5f",
 	green = "#55ba30",
 	peach = "#ea9a86",
 	cream = "#eadbb8",
 	gray = "#a4a7a7",
-	gray_dark = "#505257",
+	comment = "#858a9e",
+	gray_dark = "#6a6e80",
 	gray_darker = "#35384a",
-	black = "#272822",
+	black = "#1a1f35",
 
 	-- Diff backgrounds. Kept dark enough that syntax highlighting stays
 	-- readable on top of them, since diff mode bands whole lines.

@@ -4,31 +4,41 @@ A dark, neon/cyberpunk-inspired colorscheme for Neovim. Duskhaven combines cyber
 
 The name comes from the palette itself: a deep navy-black sky (`bg`), a warm sunset orange fading on the horizon, and neon blues, magentas, and yellow-greens standing in for a lit-up city skyline just after dusk.
 
-<img width="1496" height="841" alt="Screenshot 2026-12-27 at 3 31 53 PM" src="https://github.com/user-attachments/assets/48bb9af2-845a-47a7-9a65-13c40a56f3e0" />
-<img width="1496" height="841" alt="Screenshot 2026-12-27 at 3 32 08 PM" src="https://github.com/user-attachments/assets/d9f2f95a-c953-4b22-8cd2-9a1f8f6199af" />
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/user-attachments/assets/48bb9af2-845a-47a7-9a65-13c40a56f3e0"><img src="https://github.com/user-attachments/assets/48bb9af2-845a-47a7-9a65-13c40a56f3e0" alt="LazyVim dashboard and file explorer in duskhaven" /></a>
+      <br /><sub>Dashboard</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/user-attachments/assets/d9f2f95a-c953-4b22-8cd2-9a1f8f6199af"><img src="https://github.com/user-attachments/assets/d9f2f95a-c953-4b22-8cd2-9a1f8f6199af" alt="Lua code with the file explorer and lualine in duskhaven" /></a>
+      <br /><sub>Code Preview</sub>
+    </td>
+  </tr>
+</table>
 
-## 🌅 dawnhaven
+### 🌅 dawnhaven
 
 Duskhaven comes with a light sibling, **dawnhaven**: the same city the next morning. The cream text and navy sky trade places, and every accent keeps its role and hue family, darkened to stay readable on a light background.
 
-<img width="1496" height="841" alt="Screenshot 2026-12-27 at 3 30 37 PM" src="https://github.com/user-attachments/assets/d9ea9b2c-e2c9-4cf0-9e81-89271aaadc5a" />
-<img width="1496" height="841" alt="Screenshot 2026-12-27 at 3 31 11 PM" src="https://github.com/user-attachments/assets/a78188a7-872f-4686-8af1-088f29e4d3a1" />
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/user-attachments/assets/d9ea9b2c-e2c9-4cf0-9e81-89271aaadc5a"><img src="https://github.com/user-attachments/assets/d9ea9b2c-e2c9-4cf0-9e81-89271aaadc5a" alt="LazyVim dashboard and file explorer in dawnhaven" /></a>
+      <br /><sub>Dashboard</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/user-attachments/assets/a78188a7-872f-4686-8af1-088f29e4d3a1"><img src="https://github.com/user-attachments/assets/a78188a7-872f-4686-8af1-088f29e4d3a1" alt="Lua code with the file explorer and lualine in dawnhaven" /></a>
+      <br /><sub>Code Preview</sub>
+    </td>
+  </tr>
+</table>
 
-```lua
-vim.cmd.colorscheme("dawnhaven")
-```
-
-The two are linked through `background`: `:set background=light` in duskhaven switches to dawnhaven, and `:set background=dark` switches back. Recent versions of Neovim update `background` when a supporting terminal changes between light and dark, so the theme can follow your system. To also start in the matching scheme, pick it from `background`:
-
-```lua
-vim.cmd.colorscheme(vim.o.background == "light" and "dawnhaven" or "duskhaven")
-```
-
-Naming a scheme directly always loads that one, whatever `background` is.
+Included with duskhaven. See [Using dawnhaven](#-using-dawnhaven) for setup.
 
 ## ✨ Features
 
-- Dark background with vibrant neon accents (yellows, oranges, blues, and magentas), plus a light variant.
+- Dark background with vibrant neon accents (yellows, oranges, blues, and magentas), plus a light variant, [dawnhaven](#-using-dawnhaven).
 - High contrast for readability and reduced eye strain.
 - Out-of-the-box support for modern Neovim plugins.
 
@@ -175,18 +185,6 @@ palette is available as `require("duskhaven").colors()` if you want to build
 matching highlights of your own. It returns the active scheme's palette; pass
 `"duskhaven"` or `"dawnhaven"` to ask for a specific one.
 
-Colors chosen for a dark background rarely work on a light one, so dawnhaven
-has its own overrides:
-
-```lua
-require("duskhaven").setup({
-  dawnhaven = {
-    palette = { orange = "#b34700" },
-    highlight_overrides = { Comment = { italic = true } },
-  },
-})
-```
-
 ### Overriding highlight groups
 
 ```lua
@@ -223,6 +221,40 @@ theme, never from one another.
 `setup()` validates option types, palette colors, and highlight definitions
 before reloading. Invalid configuration raises an error naming the option and
 leaves the previous configuration and active highlights intact.
+
+---
+
+## 🌅 Using dawnhaven
+
+Dawnhaven is included with duskhaven, so there is nothing extra to install. Load it by name:
+
+```lua
+vim.cmd.colorscheme("dawnhaven")
+```
+
+The two schemes are linked through `background`: `:set background=light` in duskhaven switches to dawnhaven, and `:set background=dark` switches back. Recent versions of Neovim update `background` when a supporting terminal changes between light and dark, so the theme can follow your system. To also start in the matching scheme, pick it from `background`:
+
+```lua
+vim.cmd.colorscheme(vim.o.background == "light" and "dawnhaven" or "duskhaven")
+```
+
+Naming a scheme directly always loads that one, whatever `background` is.
+
+### Customizing dawnhaven
+
+Colors chosen for a dark background rarely work on a light one, so dawnhaven
+has its own overrides:
+
+```lua
+require("duskhaven").setup({
+  dawnhaven = {
+    palette = { orange = "#b34700" },
+    highlight_overrides = { Comment = { italic = true } },
+  },
+})
+```
+
+The `italic` and `bold` options apply to both schemes.
 
 ---
 

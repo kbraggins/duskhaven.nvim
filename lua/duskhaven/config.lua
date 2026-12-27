@@ -27,6 +27,16 @@ M.defaults = {
 	--
 	--   highlight_overrides = { Comment = { fg = "#7a7a7a", italic = true } }
 	highlight_overrides = {},
+
+	-- The same three options for dawnhaven, the light scheme. The ones above only
+	-- affect duskhaven, since what suits one background rarely works on the
+	-- other: on a dark terminal, a transparent dawnhaven is dark text on dark.
+	-- `italic` and `bold` apply to both.
+	dawnhaven = {
+		transparent = false,
+		palette = {},
+		highlight_overrides = {},
+	},
 }
 
 M.options = vim.deepcopy(M.defaults)
@@ -58,9 +68,40 @@ local validation_ns
 
 -- Error levels point past `M.setup` and `require("duskhaven").setup` to the
 -- user's call, so the message names their config rather than this file.
-local function expect(value, kind, path)
+local function expect(value, kind, path, level)
 	if type(value) ~= kind then
-		error(("duskhaven: %s must be a %s"):format(path, kind), 4)
+		error(("duskhaven: %s must be a %s"):format(path, kind), level or 4)
+	end
+end
+
+-- Validates one scheme's `palette` and `highlight_overrides`. `prefix` is where
+-- they sit in the options, for error messages. Called from `M.setup`, so its
+-- error levels are one deeper.
+local function validate_overrides(options, prefix)
+	local palette_path = prefix .. "palette"
+	expect(options.palette, "table", palette_path, 5)
+	for name, color in pairs(options.palette) do
+		expect(name, "string", palette_path .. " key", 5)
+		expect(color, "string", palette_path .. "." .. name, 5)
+		if
+			(color:sub(1, 1) == "#" and not color:match("^#%x%x%x%x%x%x$"))
+			or vim.api.nvim_get_color_by_name(color) == -1
+		then
+			error(("duskhaven: %s.%s has invalid color %q"):format(palette_path, name, color), 4)
+		end
+	end
+	local overrides_path = prefix .. "highlight_overrides"
+	expect(options.highlight_overrides, "table", overrides_path, 5)
+	-- Let Neovim validate its own highlight API in an inactive namespace,
+	-- before committing options or clearing the currently active colorscheme.
+	validation_ns = validation_ns or vim.api.nvim_create_namespace("duskhaven.validation")
+	for name, hl in pairs(options.highlight_overrides) do
+		expect(name, "string", overrides_path .. " key", 5)
+		expect(hl, "table", overrides_path .. "." .. name, 5)
+		local ok, err = pcall(vim.api.nvim_set_hl, validation_ns, name, hl)
+		if not ok then
+			error(("duskhaven: %s.%s: %s"):format(overrides_path, name, err), 4)
+		end
 	end
 end
 
@@ -73,38 +114,36 @@ M.setup = function(opts)
 	for _, name in ipairs({ "italic", "bold", "transparent" }) do
 		expect(options[name], "boolean", name)
 	end
-	expect(options.palette, "table", "palette")
-	for name, color in pairs(options.palette) do
-		expect(name, "string", "palette key")
-		expect(color, "string", "palette." .. name)
-		if
-			(color:sub(1, 1) == "#" and not color:match("^#%x%x%x%x%x%x$"))
-			or vim.api.nvim_get_color_by_name(color) == -1
-		then
-			error(("duskhaven: palette.%s has invalid color %q"):format(name, color), 3)
-		end
-	end
-	expect(options.highlight_overrides, "table", "highlight_overrides")
-	-- Let Neovim validate its own highlight API in an inactive namespace,
-	-- before committing options or clearing the currently active colorscheme.
-	validation_ns = validation_ns or vim.api.nvim_create_namespace("duskhaven.validation")
-	for name, hl in pairs(options.highlight_overrides) do
-		expect(name, "string", "highlight_overrides key")
-		expect(hl, "table", "highlight_overrides." .. name)
-		local ok, err = pcall(vim.api.nvim_set_hl, validation_ns, name, hl)
-		if not ok then
-			error(("duskhaven: highlight_overrides.%s: %s"):format(name, err), 3)
-		end
-	end
+	expect(options.dawnhaven, "table", "dawnhaven")
+	expect(options.dawnhaven.transparent, "boolean", "dawnhaven.transparent")
+	validate_overrides(options, "")
+	validate_overrides(options.dawnhaven, "dawnhaven.")
 	warn_unknown_keys(opts, M.defaults, "option", "options")
 	warn_unknown_keys(options.palette, require("duskhaven.palette"), "palette color", "palette colors")
+	warn_unknown_keys(options.dawnhaven, M.defaults.dawnhaven, "dawnhaven option", "dawnhaven options")
+	warn_unknown_keys(
+		options.dawnhaven.palette,
+		require("duskhaven.palette_dawn"),
+		"dawnhaven palette color",
+		"dawnhaven palette colors"
+	)
 	M.options = options
 end
 
---- The base palette with any user overrides merged in.
+--- The table holding a scheme's own options: `transparent`, `palette` and
+--- `highlight_overrides`.
+M.scheme_options = function(scheme)
+	return scheme == "dawnhaven" and M.options.dawnhaven or M.options
+end
+
+--- A scheme's base palette with any user overrides merged in.
+---@param scheme? "duskhaven"|"dawnhaven" Defaults to the active one, or
+--- duskhaven when neither is active.
 ---@return table<string, string>
-M.colors = function()
-	return vim.tbl_extend("force", require("duskhaven.palette"), M.options.palette or {})
+M.colors = function(scheme)
+	scheme = scheme or vim.g.colors_name
+	local palette = require(scheme == "dawnhaven" and "duskhaven.palette_dawn" or "duskhaven.palette")
+	return vim.tbl_extend("force", palette, M.scheme_options(scheme).palette)
 end
 
 --- The same palette, but reading a color it does not define raises instead of
@@ -113,8 +152,8 @@ end
 --- Used when building the theme's own groups; `M.colors` stays permissive for
 --- callers outside the theme.
 ---@return table<string, string>
-M.strict_colors = function()
-	return setmetatable(M.colors(), {
+M.strict_colors = function(scheme)
+	return setmetatable(M.colors(scheme), {
 		__index = function(_, name)
 			error(("duskhaven: unknown palette color '%s'"):format(tostring(name)), 2)
 		end,

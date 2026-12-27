@@ -6,9 +6,25 @@ The name comes from the palette itself: a deep navy-black sky (`bg`), a warm sun
 
 <img width="1624" height="1061" alt="menu" src="https://github.com/user-attachments/assets/dc9d11e7-137f-420d-ab14-806ba8a64359" />
 
+## 🌅 dawnhaven
+
+Duskhaven comes with a light sibling, **dawnhaven**: the same city the next morning. The cream text and navy sky trade places, and every accent keeps its role and hue family, darkened to stay readable on a light background.
+
+```lua
+vim.cmd.colorscheme("dawnhaven")
+```
+
+The two are linked through `background`: `:set background=light` in duskhaven switches to dawnhaven, and `:set background=dark` switches back. Recent versions of Neovim update `background` when a supporting terminal changes between light and dark, so the theme can follow your system. To also start in the matching scheme, pick it from `background`:
+
+```lua
+vim.cmd.colorscheme(vim.o.background == "light" and "dawnhaven" or "duskhaven")
+```
+
+Naming a scheme directly always loads that one, whatever `background` is.
+
 ## ✨ Features
 
-- Dark background with vibrant neon accents (yellows, oranges, blues, and magentas).
+- Dark background with vibrant neon accents (yellows, oranges, blues, and magentas), plus a light variant.
 - High contrast for readability and reduced eye strain.
 - Out-of-the-box support for modern Neovim plugins.
 
@@ -16,29 +32,31 @@ The name comes from the palette itself: a deep navy-black sky (`bg`), a warm sun
 
 ## 🎨 Palette
 
-| Color                                | Hex                               |
-| ------------------------------------ | --------------------------------- |
-| `bg`                                 | `#0c1021`                         |
-| `bg_dark`                            | `#0a0d1a`                         |
-| `bg_light`                           | `#1a1f35`                         |
-| `fg`                                 | `#fdfff1`                         |
-| `fg_dim`                             | `#d8d9c8`                         |
-| `orange`                             | `#f25e01`                         |
-| `yellow`                             | `#b3f63a`                         |
-| `amber`                              | `#ffb454`                         |
-| `magenta`                            | `#ff0cac`                         |
-| `blue`                               | `#6a94ea`                         |
-| `blue_light`                         | `#74c4ee`                         |
-| `blue_dark`                          | `#5a70ae`                         |
-| `red`                                | `#e04a5f`                         |
-| `green`                              | `#55ba30`                         |
-| `peach`                              | `#ea9a86`                         |
-| `cream`                              | `#eadbb8`                         |
-| `gray` / `gray_dark` / `gray_darker` | `#a4a7a7` / `#6a6e80` / `#35384a` |
-| `comment`                            | `#858a9e`                         |
-| `black`                              | `#1a1f35`                         |
-| `diff_add` / `diff_change`           | `#14301c` / `#16233d`             |
-| `diff_delete` / `diff_text`          | `#3a1721` / `#223a63`             |
+| Color                                | duskhaven                         | dawnhaven                         |
+| ------------------------------------ | --------------------------------- | --------------------------------- |
+| `bg`                                 | `#0c1021`                         | `#fbf8ec`                         |
+| `bg_dark`                            | `#0a0d1a`                         | `#f4f0e1`                         |
+| `bg_light`                           | `#1a1f35`                         | `#ece7d6`                         |
+| `fg`                                 | `#fdfff1`                         | `#0c1021`                         |
+| `fg_dim`                             | `#d8d9c8`                         | `#33384f`                         |
+| `orange`                             | `#f25e01`                         | `#c04800`                         |
+| `yellow`                             | `#b3f63a`                         | `#557200`                         |
+| `amber`                              | `#ffb454`                         | `#8f6500`                         |
+| `magenta`                            | `#ff0cac`                         | `#c80086`                         |
+| `blue`                               | `#6a94ea`                         | `#2456d6`                         |
+| `blue_light`                         | `#74c4ee`                         | `#007590`                         |
+| `blue_dark`                          | `#5a70ae`                         | `#4a5a94`                         |
+| `red`                                | `#e04a5f`                         | `#b80f34`                         |
+| `green`                              | `#55ba30`                         | `#007a48`                         |
+| `peach`                              | `#ea9a86`                         | `#a34e63`                         |
+| `cream`                              | `#eadbb8`                         | `#6b5226`                         |
+| `gray` / `gray_dark` / `gray_darker` | `#a4a7a7` / `#6a6e80` / `#35384a` | `#5b5f68` / `#85899b` / `#d5d5de` |
+| `comment`                            | `#858a9e`                         | `#6a6e80`                         |
+| `black`                              | `#1a1f35`                         | `#ece7d6`                         |
+| `diff_add` / `diff_change`           | `#14301c` / `#16233d`             | `#d9eccb` / `#dfe7f5`             |
+| `diff_delete` / `diff_text`          | `#3a1721` / `#223a63`             | `#f8d9d8` / `#bdd0f2`             |
+
+The names describe duskhaven, but each one is a role shared by both schemes. In dawnhaven, for example, `bg_light` is still the cursor line, just a shade darker than `bg` instead of lighter.
 
 ---
 
@@ -121,6 +139,15 @@ require("duskhaven").setup({
   -- merged over what that group currently displays, and is not
   -- affected by the `italic` / `bold` options above.
   highlight_overrides = {},
+
+  -- `transparent`, `palette` and `highlight_overrides` for dawnhaven. The
+  -- three above only affect duskhaven; `italic` and `bold` apply to both.
+  -- Only make dawnhaven transparent if your terminal background is light.
+  dawnhaven = {
+    transparent = false,
+    palette = {},
+    highlight_overrides = {},
+  },
 })
 ```
 
@@ -141,7 +168,20 @@ require("duskhaven").setup({
 
 Any key from the [palette table](#-palette) can be overridden. The resolved
 palette is available as `require("duskhaven").colors()` if you want to build
-matching highlights of your own.
+matching highlights of your own. It returns the active scheme's palette; pass
+`"duskhaven"` or `"dawnhaven"` to ask for a specific one.
+
+Colors chosen for a dark background rarely work on a light one, so dawnhaven
+has its own overrides:
+
+```lua
+require("duskhaven").setup({
+  dawnhaven = {
+    palette = { orange = "#b34700" },
+    highlight_overrides = { Comment = { italic = true } },
+  },
+})
+```
 
 ### Overriding highlight groups
 
@@ -186,4 +226,4 @@ leaves the previous configuration and active highlights intact.
 
 Duskhaven includes tailored highlights across common plugin categories — pickers/explorers, completion, git signs, dashboards, and more. Most of these live in [`lua/duskhaven/highlights/plugins.lua`](lua/duskhaven/highlights/plugins.lua), though a few plugin-specific groups (e.g. completion, treesitter) are broken out into their own files under [`lua/duskhaven/highlights/`](lua/duskhaven/highlights/) — that folder is the exact, up-to-date source of truth for what's covered.
 
-[lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) gets its own bundled theme at `lua/lualine/themes/duskhaven.lua`. Lualine's default `theme = "auto"` picks this up automatically once Duskhaven is active — no extra config needed, unless you've explicitly set `options.theme` to something else.
+[lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) gets a bundled theme for each scheme, in [`lua/lualine/themes/`](lua/lualine/themes/). Lualine's default `theme = "auto"` picks the right one up automatically once Duskhaven or Dawnhaven is active — no extra config needed, unless you've explicitly set `options.theme` to something else.

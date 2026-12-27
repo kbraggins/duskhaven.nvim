@@ -2,13 +2,17 @@ local M = {}
 
 local config = require("duskhaven.config")
 
+-- The colorschemes this plugin provides, and the 'background' each needs.
+local backgrounds = { duskhaven = "dark", dawnhaven = "light" }
+local schemes = { dark = "duskhaven", light = "dawnhaven" }
+
 -- Merge user options and reload the colorscheme through Neovim's normal
 -- lifecycle when it is already active. This also lets dependent plugins
 -- respond to the ColorScheme event.
 M.setup = function(opts)
 	config.setup(opts)
-	if vim.g.colors_name == "duskhaven" then
-		vim.cmd.colorscheme("duskhaven")
+	if backgrounds[vim.g.colors_name or ""] then
+		vim.cmd.colorscheme(vim.g.colors_name)
 	end
 end
 
@@ -31,11 +35,12 @@ local function check_termguicolors()
 	check_pending = true
 	local function check()
 		check_pending = false
-		if vim.o.termguicolors or vim.g.colors_name ~= "duskhaven" then
+		if vim.o.termguicolors or not backgrounds[vim.g.colors_name or ""] then
 			return
 		end
 		vim.notify(
-			"duskhaven: 'termguicolors' is off, so the theme's colors are ignored. "
+			vim.g.colors_name
+				.. ": 'termguicolors' is off, so the theme's colors are ignored. "
 				.. "Set `vim.o.termguicolors = true` in a true-color terminal.",
 			vim.log.levels.WARN
 		)
@@ -70,27 +75,32 @@ local function resolve_current(name)
 	return hl
 end
 
-M.load = function()
-	-- Neovim re-runs the active scheme when 'background' changes, and drops the
-	-- scheme altogether if 'background' is changed back during that re-run.
-	local resourced = vim.g.colors_name == "duskhaven" and vim.o.background ~= "dark"
+---@param scheme? "duskhaven"|"dawnhaven" Defaults to "duskhaven".
+M.load = function(scheme)
+	scheme = scheme or "duskhaven"
+	local background = backgrounds[scheme]
+	if not background then
+		error(("duskhaven: unknown colorscheme '%s'"):format(tostring(scheme)), 2)
+	end
+
+	-- Neovim re-runs the active scheme when 'background' changes, so finding it
+	-- active with the wrong 'background' means the user (or Neovim, following the
+	-- terminal) just switched between dark and light. Load the counterpart.
+	if vim.g.colors_name == scheme and vim.o.background ~= background then
+		background = vim.o.background
+		scheme = schemes[background]
+	end
 
 	-- Clear `colors_name` first: changing 'background' re-runs `:colorscheme`
 	-- for the active scheme, which would recurse back into this function.
 	vim.g.colors_name = nil
 
-	-- duskhaven is a dark theme. Without this, a user running `background=light`
-	-- gets Neovim's light-mode defaults for every group the theme leaves unset,
-	-- which lands dark-on-dark. When Neovim is mid re-run, wait for it to finish;
-	-- the change then reloads the theme with the dark defaults.
-	if resourced then
-		vim.schedule(function()
-			if vim.g.colors_name == "duskhaven" then
-				vim.o.background = "dark"
-			end
-		end)
-	else
-		vim.o.background = "dark"
+	-- Without the matching 'background', every group the theme leaves unset gets
+	-- Neovim's defaults for the opposite one, e.g. dark-on-dark. Only set it when
+	-- it is wrong: Neovim stops following the terminal's background once a config
+	-- or plugin has set the option.
+	if vim.o.background ~= background then
+		vim.o.background = background
 	end
 
 	vim.cmd([[hi clear]])
@@ -98,11 +108,12 @@ M.load = function()
 		vim.cmd("syntax reset")
 	end
 
-	vim.g.colors_name = "duskhaven"
+	vim.g.colors_name = scheme
 
 	check_termguicolors()
 
-	local colors = config.strict_colors()
+	local colors = config.strict_colors(scheme)
+	local options = config.scheme_options(scheme)
 
 	for i, color in ipairs(require("duskhaven.terminal")(colors)) do
 		vim.g["terminal_color_" .. (i - 1)] = color
@@ -110,7 +121,7 @@ M.load = function()
 
 	-- Lookup of the groups whose background is dropped for `transparent = true`.
 	local transparent = {}
-	if config.options.transparent then
+	if options.transparent then
 		for _, name in ipairs(require("duskhaven.transparency")) do
 			transparent[name] = true
 		end
@@ -134,7 +145,7 @@ M.load = function()
 			-- `fg = bg` hides text by painting it in the editor background. With
 			-- that background gone it would show up against the terminal's
 			-- instead, so dim it like other filler text.
-			if config.options.transparent and hl.fg == colors.bg and hl.bg == nil then
+			if options.transparent and hl.fg == colors.bg and hl.bg == nil then
 				hl.fg = colors.gray_dark
 			end
 			vim.api.nvim_set_hl(0, name, hl)
@@ -148,7 +159,7 @@ M.load = function()
 	-- every override before any is applied, so overrides never inherit from
 	-- one another.
 	local merged = {}
-	for name, override in pairs(config.options.highlight_overrides) do
+	for name, override in pairs(options.highlight_overrides) do
 		if override.link then
 			-- A link carries no attributes of its own; nothing to inherit.
 			merged[name] = override
@@ -162,9 +173,11 @@ M.load = function()
 		vim.api.nvim_set_hl(0, name, hl)
 	end
 
-	-- The lualine theme resolves the palette at require-time, so drop it from
+	-- The lualine themes resolve the palette at require-time, so drop them from
 	-- the module cache to make sure a re-require picks up palette overrides.
-	package.loaded["lualine.themes.duskhaven"] = nil
+	for name in pairs(backgrounds) do
+		package.loaded["lualine.themes." .. name] = nil
+	end
 end
 
 M.colors = config.colors
